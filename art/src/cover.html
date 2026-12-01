@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  Cover art for laravel-mysql-advisor ("show, don't decorate" standard; the template is documented in
+  amjadiqbal/laravel-sql-dashboard art/ART-STANDARD.md). Rendered to PNG by render.mjs. ?theme=dark (default) or ?theme=light.
+  Every picture on the right is a real crop of the dashboard running against MySQL 9.7 (shots/<theme>/, made by capture/crops.mjs).
+  The commands are copied from the README's top section.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laravel MySQL Advisor cover</title>
+<style>
+  @font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    /* One solid accent: the package's own sky blue. No brown, no translucent warm fills. */
+    --accent: #38BDF8;
+    --bg: #0A0F1C; --ink: #F8FAFC; --muted: #A3B1C6; --line: #1F2B44;
+    --card: #0F1729; --card-head: #131D33; --code: #DCE4EF;
+    --chip: #111A2E; --dots: #18233A; --frame: #22304D; --shadow: 0 24px 48px -12px rgba(0, 0, 0, .55);
+  }
+  html[data-theme="light"] {
+    --accent: #0284C7;
+    --bg: #F7F9FC; --ink: #0B1220; --muted: #475569; --line: #DCE3EE;
+    --chip: #FFFFFF; --dots: #E3E9F2; --frame: #CBD5E1; --shadow: 0 24px 48px -16px rgba(15, 23, 42, .22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative; background: var(--bg); color: var(--ink);
+    font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+    background-size: 24px 24px; background-position: 12px 12px;
+  }
+
+  .copy { position: absolute; left: 64px; top: 60px; bottom: 60px; width: 500px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 650; letter-spacing: -0.015em; }
+  .brand img { width: 36px; height: 36px; display: block; }
+  .brand span { color: var(--accent); }
+  h1 { margin-top: 64px; font-size: 92px; line-height: .98; font-weight: 760; letter-spacing: -0.045em; }
+  h1 .a { color: var(--accent); display: block; }
+  .lede { margin-top: 26px; font-size: 21px; line-height: 1.45; color: var(--muted); max-width: 31ch; text-wrap: pretty; }
+  .chips { margin-top: auto; display: flex; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 15px; border-radius: 999px;
+          background: var(--chip); border: 1px solid var(--line); font-size: 15.5px; font-weight: 550; white-space: nowrap; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  /* The code card stays dark in both themes. */
+  .code { position: absolute; left: 610px; top: 52px; width: 560px; border-radius: 14px; overflow: hidden;
+          background: var(--card); border: 1px solid #22304D; box-shadow: var(--shadow); }
+  .code .head { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: var(--card-head); border-bottom: 1px solid #22304D; }
+  .code .head i { width: 10px; height: 10px; border-radius: 50%; background: #2A3955; }
+  .code .head b { margin-left: 10px; font: 500 13px "Geist Mono", monospace; color: #8A9AB3; }
+  pre { padding: 14px 20px 16px; font: 450 15px/1.7 "Geist Mono", ui-monospace, monospace; color: var(--code); }
+  pre .p { color: #5B6B85; }
+  pre .k { color: #38BDF8; font-weight: 600; }
+
+  .shot { position: absolute; display: block; border-radius: 12px; box-shadow: var(--shadow); }
+  .result { left: 664px; top: 196px; width: 568px; }
+  .second { position: absolute; left: 664px; top: 494px; width: 568px; height: 78px; overflow: hidden; border-radius: 12px;
+            border: 1px solid var(--frame); box-shadow: var(--shadow); }
+  .second img { display: block; width: 568px; margin: -1px 0 0 -1px; }
+
+  .wire { position: absolute; inset: 0; pointer-events: none; }
+  .wire path { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .wire circle { fill: var(--accent); }
+</style>
+</head>
+<body>
+<script>
+  const theme = new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+</script>
+
+<section class="copy">
+  <div class="brand"><img src="../icon.svg" alt=""> Laravel <span>MySQL Advisor</span></div>
+  <h1><span class="a">Slow query.</span>Exact fix.</h1>
+  <p class="lede">Read-only health checks for the MySQL or MariaDB behind your Laravel app, each with the SQL and migration that fixes it.</p>
+  <div class="chips">
+    <span class="chip">Read-only</span>
+    <span class="chip">N+1 and full scans</span>
+    <span class="chip">MySQL · MariaDB</span>
+  </div>
+</section>
+
+<div class="code">
+  <div class="head"><i></i><i></i><i></i><b>terminal</b></div>
+<pre><span class="p">$</span> composer require amjadiqbal/laravel-mysql-advisor
+<span class="p">$</span> <span class="k">php artisan mysql-advisor:report</span></pre>
+</div>
+
+<svg class="wire" width="1280" height="640" viewBox="0 0 1280 640" aria-hidden="true">
+  <path d="M 640 170 L 640 212 Q 640 224 652 224 L 664 224"/>
+  <circle cx="640" cy="170" r="5"/>
+  <path d="M 640 224 L 640 521 Q 640 533 652 533 L 664 533"/>
+</svg>
+
+<img class="shot result" id="result" src="shots/dark/crop-finding.png" alt="">
+<div class="second"><img id="second" src="shots/dark/crop-n1.png" alt=""></div>
+
+<script>
+  document.getElementById('result').src = `shots/${theme}/crop-finding.png`;
+  document.getElementById('second').src = `shots/${theme}/crop-n1.png`;
+</script>
+</body>
+</html>

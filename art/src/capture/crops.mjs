@@ -1,0 +1,21 @@
+// Crops for the mysql-advisor cover: the full-table-scan finding down to its SQL fix, and the summary counts.
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
+const [out, scheme = 'dark'] = process.argv.slice(2);
+const base = process.env.APP_URL || 'http://127.0.0.1:8848';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const p = await (await b.newContext({ viewport: { width: Number(process.env.VW || 600), height: 900 }, deviceScaleFactor: 2, colorScheme: scheme })).newPage();
+await p.goto(base + '/mysql-advisor');
+const card = p.locator('.finding', { hasText: 'full-table-scan' }).first();
+await card.evaluate((e) => e.scrollIntoView({ block: 'start' }));
+const cb = await card.boundingBox();
+const fix = await card.locator('.fix').first().boundingBox();
+await p.screenshot({ path: `${out}/crop-finding.png`, clip: { x: cb.x, y: cb.y, width: cb.width, height: fix.y + fix.height + 9 - cb.y } });
+const n1 = p.locator('.finding', { hasText: 'n-plus-one' }).first();
+await n1.evaluate((e) => e.scrollIntoView({ block: 'start' }));
+const nb = await n1.boundingBox();
+const nd = await n1.locator('p, .why, div').filter({ hasText: 'The same single-table' }).first().boundingBox();
+await p.screenshot({ path: `${out}/crop-n1.png`, clip: { x: nb.x, y: nb.y, width: nb.width, height: (nd ? nd.y : nb.y + 60) - nb.y + 4 } });
+await p.locator('.summary').first().screenshot({ path: `${out}/crop-summary.png` });
+await b.close();

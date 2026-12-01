@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.png">
-    <img alt="Laravel MySQL Advisor: read-only MySQL and MariaDB health checks that show the SQL to fix each problem" src="art/banner-light.png" width="100%">
+    <img alt="Laravel MySQL Advisor. Slow query, exact fix: php artisan mysql-advisor:report finds a full table scan reading 40,000 rows per call on posts and shows the ALTER TABLE that adds the index, plus an N+1 of 3,000 lookups on users" src="art/banner-light.png" width="100%">
   </picture>
 </p>
 
@@ -14,6 +14,10 @@ or Laravel migration that fixes it**, as a Blade dashboard and as an artisan rep
 
 It never runs a fix. Every statement it sends is a `SELECT` or `SHOW`, and you can check that in one
 function ([`ReadOnlyGuard`](src/Database/ReadOnlyGuard.php)).
+
+<p align="center">
+  <img alt="Demo: the dashboard lists five warnings, including No index on posts.user_id; its fix is copied and applied, Run checks again is pressed, and the finding is gone: four warnings, six checks passed" src="art/demo.gif" width="100%">
+</p>
 
 Docs and demo: https://amjad.com.pk/laravel/packages/laravel-mysql-advisor
 
